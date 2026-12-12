@@ -37,9 +37,6 @@ class Solution {
             }
             maxNumbers[i] = maxNum;
         }
-        //System.out.println(primes);
-        //System.out.println(Arrays.toString(counts));
-        //System.out.println(Arrays.toString(maxNumbers));
 		for(int tc=1; tc<=T; tc++){
             int N = Integer.parseInt(br.readLine());
             int answer = maxNumbers[N];
