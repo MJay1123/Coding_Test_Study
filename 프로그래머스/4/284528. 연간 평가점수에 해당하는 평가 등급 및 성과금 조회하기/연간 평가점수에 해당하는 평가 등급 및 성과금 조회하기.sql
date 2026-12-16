@@ -1,25 +1,36 @@
 SELECT
     EMP_NO,
     EMP_NAME,
-    CASE
-        WHEN SCORE >= 96 THEN 'S'
-        WHEN SCORE >= 90 THEN 'A'
-        WHEN SCORE >= 80 THEN 'B'
-        ELSE 'C'
-    END AS GRADE,
-    CASE
-        WHEN SCORE >= 96 THEN 0.2 * SAL
-        WHEN SCORE >= 90 THEN 0.15 * SAL
-        WHEN SCORE >= 80 THEN 0.1 * SAL
-        ELSE 0
-    END AS BONUS
-FROM (SELECT
-        HE.EMP_NO,
-        HE.EMP_NAME,
-        AVG(HG.SCORE) AS SCORE,
-        HE.SAL
-      FROM HR_EMPLOYEES HE
-      JOIN HR_DEPARTMENT HD ON HE.DEPT_ID = HD.DEPT_ID
-      JOIN HR_GRADE HG ON HE.EMP_NO = HG.EMP_NO
-      GROUP BY HE.EMP_NO) HEHG
+    GRADE,
+    SAL * BONUS_RATE AS BONUS
+FROM (
+        SELECT
+            EMP_NO,
+            EMP_NAME,
+            SAL,
+            AVG_SCORE,
+            CASE
+                WHEN AVG_SCORE >= 96 THEN 'S'
+                WHEN AVG_SCORE >= 90 THEN 'A'
+                WHEN AVG_SCORE >= 80 THEN 'B'
+                ELSE 'C'
+            END AS GRADE,
+            CASE
+                WHEN AVG_SCORE >= 96 THEN 0.2
+                WHEN AVG_SCORE >= 90 THEN 0.15
+                WHEN AVG_SCORE >= 80 THEN 0.1
+                ELSE 0
+            END AS BONUS_RATE
+        FROM (
+                SELECT
+                    HE.EMP_NO,
+                    HE.EMP_NAME,
+                    HE.SAL,
+                    AVG(SCORE) AS AVG_SCORE
+                FROM HR_GRADE HG
+                JOIN HR_EMPLOYEES HE ON HG.EMP_NO = HE.EMP_NO
+                GROUP BY HE.EMP_NO
+            ) AVG_SCORE_TABLE
+    ) TBL
+ORDER BY EMP_NO ASC
 ;
