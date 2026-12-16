@@ -14,7 +14,7 @@ public class Main {
 			N = Integer.parseInt(br.readLine());
 			StringTokenizer st = new StringTokenizer(br.readLine());
 			answer = 8;
-			if(N >= 48) {
+			if(N > 32) {
 				answer = 0;
 			} else {
 				mbti = new String[N];
