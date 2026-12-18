@@ -1,16 +1,27 @@
-WITH USER_COUNT AS (SELECT
-                        USER_ID,
-                        YEAR(SALES_DATE) AS YEAR,
-                        MONTH(SALES_DATE) AS MONTH
-                    FROM ONLINE_SALE
-                    GROUP BY USER_ID, YEAR, MONTH)
 SELECT
-    uc.YEAR,
-    uc.MONTH,
-    ui.GENDER AS GENDER,
-    COUNT(uc.USER_ID) AS USERS
-FROM USER_COUNT uc
-JOIN USER_INFO ui ON uc.USER_ID = ui.USER_ID
-WHERE ui.GENDER IS NOT NULL
+    YEAR,
+    MONTH,
+    GENDER,
+    COUNT(USER_ID)
+FROM (
+        SELECT
+            YEAR,
+            MONTH,
+            GENDER,
+            USER_ID
+        FROM (
+                SELECT
+                    UI.USER_ID,
+                    UI.GENDER,
+                    OS.SALES_DATE,
+                    YEAR(OS.SALES_DATE) AS YEAR,
+                    MONTH(OS.SALES_DATE) AS MONTH
+                FROM USER_INFO UI
+                JOIN ONLINE_SALE OS ON UI.USER_ID = OS.USER_ID
+                WHERE GENDER IS NOT NULL
+            ) TBL
+        GROUP BY YEAR, MONTH, GENDER, USER_ID
+    ) TTBL
 GROUP BY YEAR, MONTH, GENDER
-ORDER BY YEAR ASC, MONTH ASC, GENDER ASC;
+ORDER BY YEAR ASC, MONTH ASC, GENDER ASC
+;
