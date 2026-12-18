@@ -21,8 +21,6 @@ public class Main {
 				int index = str.charAt(j) - 'A';
 				alphabets[temp][index]++;
 			}
-//			System.out.println(str);
-//			System.out.println(Arrays.toString(alphabets[temp]));
 			temp++;
 		}
 		while(true) {
@@ -30,14 +28,12 @@ public class Main {
 			if(board.length() == 1 && board.charAt(0) == '#') {
 				break;
 			}
-//			System.out.println("board : " + board);
 			
 			int[] boardAlphabets = new int[26];
 			for(int i=0; i<board.length(); i++) {
 				int index = board.charAt(i) - 'A';
 				boardAlphabets[index]++;
 			}
-//			System.out.println("boardAlphabets : " + Arrays.toString(boardAlphabets));
 			
 			int[] counts = new int[26];
 			Arrays.fill(counts, -1);
@@ -54,7 +50,6 @@ public class Main {
 					}
 				}
 			}			
-//			System.out.println("counts : " + Arrays.toString(counts));
 			
 			int min = 200000;
 			int max = 0;
@@ -63,7 +58,6 @@ public class Main {
 				min = Math.min(min, counts[index]);
 				max = Math.max(max, counts[index]);
 			}
-//			System.out.println("min : " + min + ", max : " + max);
 			
 			for(int i=0; i<26; i++) {
 				if(counts[i] == min) {
