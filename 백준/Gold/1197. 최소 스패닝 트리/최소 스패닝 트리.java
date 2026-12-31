@@ -28,35 +28,34 @@ public class Main {
 		for(int i=1; i<=V; i++) {
 			parents[i] = i;
 		}
-		Connection[] connections = new Connection[E];
+		PriorityQueue<Connection> pq = new PriorityQueue<>();
 		for(int i=0; i<E; i++) {
 			st = new StringTokenizer(br.readLine());
 			int A = Integer.parseInt(st.nextToken());
 			int B = Integer.parseInt(st.nextToken());
 			int C = Integer.parseInt(st.nextToken());
-			connections[i] = new Connection(A, B, C);
+			pq.offer(new Connection(A, B, C));
 		}
-		Arrays.sort(connections);
-		long sum = 0L;
+		long answer = 0L;
 		int count = 0;
 		for(int i=0; i<E; i++) {
 			if(count == V-1) {
 				break;
 			}
-			Connection c = connections[i];
+			Connection c = pq.poll();
 			int num1 = c.num1;
 			int num2 = c.num2;
 			if(union(num1, num2)) {
-				sum += c.weight;
+				answer += c.weight;
 				count++;
 			}
 		}
-		bw.write(sum + "\n");
+		bw.write(answer + "\n");
 		bw.flush();
 	}
 	public static boolean union(int num1, int num2) {
-		int root1 = findRoot(num1);
-		int root2 = findRoot(num2);
+		int root1 = find(num1);
+		int root2 = find(num2);
 		if(root1 == root2) {
 			return false;
 		} else {
@@ -64,11 +63,11 @@ public class Main {
 			return true;
 		}
 	}
-	public static int findRoot(int num) {
+	public static int find(int num) {
 		if(parents[num] == num) {
 			return num;
 		}
-		parents[num] = findRoot(parents[num]);
+		parents[num] = find(parents[num]);
 		return parents[num];
 	}
 }
